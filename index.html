@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Política de privacidad · Mi Rincón</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        --bg: #f6f1e7;
+        --surface: #ffffff;
+        --ink: #1e2a24;
+        --ink2: #3b4a42;
+        --muted: #6e7a73;
+        --primary: #2e6b50;
+        --primary-dark: #235240;
+        --soft: #e1efe6;
+        --accent: #e4744e;
+        --line: rgba(30, 42, 36, 0.1);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+      }
+      header {
+        background: linear-gradient(150deg, #1b3b2d, #2e6b50);
+        color: #f8f3e7;
+        padding: 34px 20px 30px;
+      }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 4px; }
+      header .brand { display: flex; align-items: center; gap: 14px; }
+      header img { width: 56px; height: 56px; border-radius: 16px; background: #fff2; padding: 6px; }
+      header h1 { margin: 0; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; }
+      header p { margin: 2px 0 0; opacity: 0.8; font-size: 14px; }
+      main { max-width: 760px; margin: 0 auto; padding: 26px 20px 60px; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 22px 24px;
+        margin-bottom: 16px;
+      }
+      h2 { font-size: 19px; margin: 0 0 8px; color: var(--primary-dark); letter-spacing: -0.01em; }
+      p, li { font-size: 15px; color: var(--ink2); }
+      p { margin: 0 0 10px; }
+      ul { margin: 6px 0 10px; padding-left: 20px; }
+      li { margin-bottom: 4px; }
+      .lead { font-size: 16.5px; color: var(--ink); font-weight: 600; }
+      .pill { display: inline-block; background: var(--soft); color: var(--primary-dark); font-weight: 700; font-size: 13px; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px; }
+      a { color: var(--primary-dark); }
+      code { background: #f1ece2; padding: 1px 6px; border-radius: 6px; font-size: 13.5px; }
+      footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20px 40px; }
+      .accent { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap brand">
+        <img src="./logo.png" alt="Mi Rincón" />
+        <div>
+          <h1>Política de privacidad de <span class="accent">Mi Rincón</span></h1>
+          <p>Aplicación de tareas del hogar · Android e iOS</p>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="card">
+        <span class="pill">Última actualización: 29 de diciembre de 2026</span>
+        <p class="lead">
+          Mi Rincón está diseñada para funcionar sin cuentas, sin anuncios y sin enviar tus datos a ningún servidor del
+          desarrollador. Tus estancias, tareas, historial y convivientes se guardan únicamente en tu dispositivo.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>1. Responsable</h2>
+        <p>
+          El responsable de la aplicación <strong>Mi Rincón</strong> (paquete <code>com.mirincon.app</code>) es
+          <strong>David Fuentes</strong>, con correo de contacto
+          <a href="mailto:nene_fuentes@hotmail.com">nene_fuentes@hotmail.com</a>.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>2. Qué datos se tratan y dónde se guardan</h2>
+        <ul>
+          <li>
+            <strong>Datos de tu hogar:</strong> las estancias (Cocina, Baño…), las tareas con su frecuencia, esfuerzo y
+            última vez que se hicieron, el historial de tareas completadas, los nombres e iconos de los convivientes, el
+            nombre de la casa y los ajustes (recordatorios, avisos con temporizador).
+          </li>
+          <li>
+            <strong>Dónde se guardan:</strong> exclusivamente en el almacenamiento local de tu dispositivo (dentro de la
+            app). No se envían al desarrollador ni a terceros, no hay cuentas de usuario ni servidores en la nube.
+          </li>
+          <li>
+            <strong>No se recogen:</strong> nombre real, correo electrónico, teléfono, ubicación, contactos, fotos,
+            identificadores de publicidad, datos de uso, estadísticas ni identificadores del dispositivo con fines de
+            seguimiento.
+          </li>
+          <li>
+            <strong>Permisos:</strong> la app solo usa la conexión a internet para la función opcional de «Hogar
+            compartido» descrita abajo. No pide ubicación, cámara, micrófono ni contactos.
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>3. Hogar compartido (opcional)</h2>
+        <p>
+          Si decides compartir tu hogar con otra persona, la app sincroniza las estancias, tareas, historial,
+          convivientes y el nombre de la casa entre los dispositivos que se unan con el mismo código.
+        </p>
+        <ul>
+          <li>
+            Esa sincronización se realiza <strong>directamente entre tus dispositivos y el servidor que tú indiques</strong>
+            (por ejemplo, un ordenador de tu propia casa con el servidor incluido en el proyecto, <code>sync/server.mjs</code>).
+            El desarrollador de Mi Rincón no opera ni tiene acceso a ese servidor.
+          </li>
+          <li>Los datos compartidos son solo los del hogar (áreas, tareas, historial, convivientes y nombre de la casa). Los avisos con temporizador y la persona activa de cada móvil no se comparten.</li>
+          <li>Puedes dejar de compartir en cualquier momento con «Salir del hogar compartido» en Ajustes; las tareas seguirán en tu dispositivo.</li>
+          <li>Si usas un servidor propio, los datos viajan por la red local o por la dirección segura (wss://) que configures, y su conservación depende de ti.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>4. Anuncios, analítica y terceros</h2>
+        <ul>
+          <li>La app <strong>no muestra anuncios</strong> ni tiene compras integradas ni suscripciones.</li>
+          <li><strong>No utiliza herramientas de analítica</strong> ni rastreadores de terceros.</li>
+          <li>No se cede ni vende información a terceros. Las tiendas de aplicaciones (Google Play y App Store) tratan los datos de descarga y uso de la tienda según sus propias políticas.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>5. Copias de seguridad, exportación y eliminación</h2>
+        <ul>
+          <li>Puedes exportar una copia de tus datos en un archivo JSON desde Ajustes y guardarla o compartirla donde quieras; ese archivo queda bajo tu control.</li>
+          <li>Puedes borrar todas tus áreas, tareas e historial en cualquier momento con <strong>Ajustes → Empezar de cero</strong>.</li>
+          <li>Al desinstalar la aplicación se eliminan los datos almacenados en tu dispositivo.</li>
+          <li>Como no recogemos datos personales, no conservamos información tuya que pueda ser consultada, corregida o suprimida por nuestra parte; para cualquier duda puedes escribir a <a href="mailto:nene_fuentes@hotmail.com">nene_fuentes@hotmail.com</a>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>6. Menores de edad</h2>
+        <p>
+          Mi Rincón es una aplicación de utilidad doméstica apta para todos los públicos. No recoge datos de menores ni
+          de ningún otro usuario, por lo que no se realiza ningún tratamiento específico de datos de niños.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>7. Seguridad</h2>
+        <p>
+          Los datos permanecen en el almacenamiento de la app en tu dispositivo, protegido por los mecanismos de
+          seguridad de tu sistema operativo. En la función de hogar compartido, te recomendamos usar una red Wi-Fi de
+          confianza o un servidor con conexión segura (wss://).
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>8. Cambios en esta política</h2>
+        <p>
+          Si en el futuro la aplicación cambia la forma en que trata los datos, se actualizará esta página e indicará
+          la fecha de la última revisión. Los cambios sustanciales se comunicarán también en las notas de la versión
+          correspondiente en la tienda de aplicaciones.
+        </p>
+      </div>
+    </main>
+    <footer>Mi Rincón · Hecho para vivir, no para limpiar.</footer>
+  </body>
+</html>
