@@ -69,10 +69,11 @@
     </header>
     <main>
       <div class="card">
-        <span class="pill">Última actualización: 29 de diciembre de 2026</span>
+        <span class="pill">Última actualización: 1 de enero de 2027</span>
         <p class="lead">
-          Mi Rincón está diseñada para funcionar sin cuentas, sin anuncios y sin enviar tus datos a ningún servidor del
-          desarrollador. Tus estancias, tareas, historial y convivientes se guardan únicamente en tu dispositivo.
+          Mi Rincón está diseñada para funcionar sin cuentas y sin anuncios. Tus estancias, tareas, historial y
+          convivientes se guardan en tu dispositivo. Solo si activas la función opcional «Hogar compartido» se sincronizan
+          los datos del hogar a través de un servidor: el servidor en la nube de Mi Rincón o uno propio que tú indiques.
         </p>
       </div>
 
@@ -94,8 +95,9 @@
             nombre de la casa y los ajustes (recordatorios, avisos con temporizador).
           </li>
           <li>
-            <strong>Dónde se guardan:</strong> exclusivamente en el almacenamiento local de tu dispositivo (dentro de la
-            app). No se envían al desarrollador ni a terceros, no hay cuentas de usuario ni servidores en la nube.
+            <strong>Dónde se guardan:</strong> por defecto, en el almacenamiento local de tu dispositivo (dentro de la
+            app). No se envían al desarrollador ni a terceros salvo que actives voluntariamente «Hogar compartido»; no hay
+            cuentas de usuario ni publicidad.
           </li>
           <li>
             <strong>No se recogen:</strong> nombre real, correo electrónico, teléfono, ubicación, contactos, fotos,
@@ -112,18 +114,34 @@
       <div class="card">
         <h2>3. Hogar compartido (opcional)</h2>
         <p>
-          Si decides compartir tu hogar con otra persona, la app sincroniza las estancias, tareas, historial,
-          convivientes y el nombre de la casa entre los dispositivos que se unan con el mismo código.
+          Si decides compartir tu hogar con otra persona, la app sincroniza las estancias, tareas, tareas diarias,
+          lista de la compra, historial, convivientes y el nombre de la casa entre los dispositivos que se unan con el
+          mismo código.
         </p>
         <ul>
           <li>
-            Esa sincronización se realiza <strong>directamente entre tus dispositivos y el servidor que tú indiques</strong>
-            (por ejemplo, un ordenador de tu propia casa con el servidor incluido en el proyecto, <code>sync/server.mjs</code>).
-            El desarrollador de Mi Rincón no opera ni tiene acceso a ese servidor.
+            <strong>Servidor en la nube (por defecto):</strong> los datos del hogar compartido se guardan en un servidor
+            en la nube gestionado con <strong>Supabase</strong> (proveedor de base de datos y sincronización en tiempo
+            real) en la Unión Europea (región <code>eu-west-1</code>). Supabase actúa como proveedor de infraestructura y
+            no usa estos datos para publicidad ni analítica.
           </li>
-          <li>Los datos compartidos son solo los del hogar (áreas, tareas, historial, convivientes y nombre de la casa). Los avisos con temporizador y la persona activa de cada móvil no se comparten.</li>
-          <li>Puedes dejar de compartir en cualquier momento con «Salir del hogar compartido» en Ajustes; las tareas seguirán en tu dispositivo.</li>
-          <li>Si usas un servidor propio, los datos viajan por la red local o por la dirección segura (wss://) que configures, y su conservación depende de ti.</li>
+          <li>
+            <strong>Acceso:</strong> no hay cuentas ni contraseñas; para unirse hace falta el código del hogar (por
+            ejemplo <code>K7M2-QX4P</code>). Ese código es la clave que da acceso a los datos de la sala; no lo compartas
+            con quien no quieras.
+          </li>
+          <li>
+            <strong>Servidor propio (opcional):</strong> si lo prefieres, en «Servidor de sincronización (avanzado)»
+            puedes indicar otro servidor (por ejemplo, un ordenador de tu casa con <code>sync/server.mjs</code>). En ese
+            caso los datos van al servidor que tú elijas y su conservación depende de ti.
+          </li>
+          <li>Los datos compartidos son solo los del hogar (áreas, tareas, diarias, lista de la compra, historial, convivientes y nombre de la casa). Los avisos con temporizador y la persona activa de cada móvil no se comparten.</li>
+          <li>Puedes dejar de compartir en cualquier momento con «Salir del hogar compartido» en Ajustes; tus datos locales seguirán en tu dispositivo.</li>
+          <li>
+            <strong>Conservación:</strong> la sala se conserva mientras el hogar compartido esté en uso. Las salas sin
+            actividad durante más de 12 meses podrán eliminarse. Para solicitar el borrado de una sala, escribe a
+            <a href="mailto:nene_fuentes@hotmail.com">nene_fuentes@hotmail.com</a> indicando el código del hogar.
+          </li>
         </ul>
       </div>
 
@@ -132,7 +150,7 @@
         <ul>
           <li>La app <strong>no muestra anuncios</strong> ni tiene compras integradas ni suscripciones.</li>
           <li><strong>No utiliza herramientas de analítica</strong> ni rastreadores de terceros.</li>
-          <li>No se cede ni vende información a terceros. Las tiendas de aplicaciones (Google Play y App Store) tratan los datos de descarga y uso de la tienda según sus propias políticas.</li>
+          <li>No se cede ni vende información a terceros. Para el «Hogar compartido» en la nube se usa Supabase como proveedor de alojamiento y sincronización. Las tiendas de aplicaciones (Google Play y App Store) tratan los datos de descarga y uso de la tienda según sus propias políticas.</li>
         </ul>
       </div>
 
@@ -142,24 +160,25 @@
           <li>Puedes exportar una copia de tus datos en un archivo JSON desde Ajustes y guardarla o compartirla donde quieras; ese archivo queda bajo tu control.</li>
           <li>Puedes borrar todas tus áreas, tareas e historial en cualquier momento con <strong>Ajustes → Empezar de cero</strong>.</li>
           <li>Al desinstalar la aplicación se eliminan los datos almacenados en tu dispositivo.</li>
-          <li>Como no recogemos datos personales, no conservamos información tuya que pueda ser consultada, corregida o suprimida por nuestra parte; para cualquier duda puedes escribir a <a href="mailto:nene_fuentes@hotmail.com">nene_fuentes@hotmail.com</a>.</li>
+          <li>Los datos de un hogar compartido en la nube no se borran solos al desinstalar la app en uno de los móviles; para solicitar su eliminación escribe a <a href="mailto:nene_fuentes@hotmail.com">nene_fuentes@hotmail.com</a> indicando el código del hogar. Para cualquier otra duda sobre tus datos también puedes escribir a esa dirección.</li>
         </ul>
       </div>
 
       <div class="card">
         <h2>6. Menores de edad</h2>
         <p>
-          Mi Rincón es una aplicación de utilidad doméstica apta para todos los públicos. No recoge datos de menores ni
-          de ningún otro usuario, por lo que no se realiza ningún tratamiento específico de datos de niños.
+          Mi Rincón es una aplicación de utilidad doméstica apta para todos los públicos. No se recogen datos de menores
+          ni se realiza ningún tratamiento específico de datos de niños.
         </p>
       </div>
 
       <div class="card">
         <h2>7. Seguridad</h2>
         <p>
-          Los datos permanecen en el almacenamiento de la app en tu dispositivo, protegido por los mecanismos de
-          seguridad de tu sistema operativo. En la función de hogar compartido, te recomendamos usar una red Wi-Fi de
-          confianza o un servidor con conexión segura (wss://).
+          Los datos locales permanecen en el almacenamiento de la app en tu dispositivo, protegido por los mecanismos de
+          seguridad de tu sistema operativo. En la función de hogar compartido, la conexión con el servidor en la nube se
+          hace mediante HTTPS/WSS cifrado; si usas un servidor propio, te recomendamos usar una red Wi-Fi de confianza o
+          una conexión segura (wss://).
         </p>
       </div>
 
